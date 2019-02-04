@@ -9,3 +9,5 @@ Each ADR must contain the following sections:
  - **Consequences**: Description of major positive and negative consequences of the decision.
 
 All the documents must be numbered sequentially with a short descriptive title.
+
+ - [[0001-cimi-api-implementation]]
