@@ -10,5 +10,4 @@ Each ADR must contain the following sections:
 
 All the documents must be numbered sequentially with a short descriptive title.
 
- - [[0001-cimi-api-implementation]]
  - [[0001: CIMI API Implementation]]
