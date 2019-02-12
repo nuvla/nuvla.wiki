@@ -12,3 +12,4 @@ All the documents must be numbered sequentially with a short descriptive title.
 
  - [[0001: CIMI API Implementation]]
  - [[0002: Packaging]]
+ - [[0003: Versioning]]
