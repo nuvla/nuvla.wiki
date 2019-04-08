@@ -1,0 +1,146 @@
+# Nuvla processes: Planning, CI, Release
+
+## Versioning
+
+Versioning is used for communicating of intentions to the users.
+
+Semantic versioning - `MAJOR.MINOR.PATCH` - is used for Nuvla and each of its
+components. Versions are separate for Nuvla and per component. Components are 
+considered as separately developed ones with a logical dependency between them. 
+
+* `MAJOR` - any backwards incompatible changes.
+* `MINOR` - new, backwards compatible functionality.
+* `PATCH` - backwards compatible bug fixes, refactors.
+
+This semantics behind the version numbers must be applied internally between the
+Nuvla components as well.
+
+## Release regularity
+
+There will be no regularly scheduled in time releases.
+
+Releases will be made whenever 
+
+* planned functionality is implemented and ready for release (`MAJOR` or `MINOR` 
+  version), or
+* patch or an improvement needs to be rolled out (`PATCH` version).
+
+## Planing
+
+Planning meeting for Nuvla features should be held each time after `MAJOR` or
+`MINOR` release is made.
+
+Results of the planning, as roadmap with milestones for `MAJOR` and `MINOR`
+versions, should be published and kept updated on Nuvla wiki.
+
+### Nuvla roadmap
+
+Approach is based on milestones. A milestone consist of Epics. Each Epic
+consists of User Stories. User Story is something of a value to a user.
+
+User Stories are mapped on Nuvla components and turned into Tasks. Tasks can be
+broken into Sub-Tasks.
+
+User Story on Nuvla can map either to one or multiple Tasks on one or multiple
+components. Hence, there should be a way, via using an appropriate tasks 
+management tool, to represent the mutual relation and be able to browse it in 
+both directions.
+
+### Component roadmap
+
+Component roadmap depends on Nuvla roadmap with respect to features for `MAJOR` 
+and `MINOR` version numbers.
+
+Internal component improvements that fall under `PATCH` version (something that
+doesn't change the public API, e.g.: bug fixes, refactors) are internally
+planned by the Component Owner. This planning takes into account Nuvla roadmap 
+and prioritizes in favor of the latter.
+
+## CI
+
+The final result of building of a component in CI is a Docker image.
+
+### Tagging in Git and Docker Images
+
+On merge of a pull request to master from a feature or a fix branch a new
+Docker image artifact is built. This image gets tagged as
+`nuvladev/<C>:latest`. A set of system tests can be performed at this stage
+with the produced image and other `latest` ones from `nuvladev`.
+
+When all the planned features for the component in the current Milestone are
+implemented and tested, Component Owner initiates internal release of the
+component:
+
+1. creates a git tag (as `M.M.P`) on `master` branch.
+2. bumps up the component version number depending on the planned features
+   (`MAJOR` or `MINOR`) / improvements (`PATCH`) for the next release. (NB!
+   This assumes the planning was already done for the next Nuvla Milestone or
+   component internal release.)
+3. triggers the rebuild of the `nuvladev/<C>:latest` Docker image. Updates in
+   the image are done to the image labels (meta-data) only. The new image is
+   tagged as `nuvladev/<C>:M.M.R`. This image is considered a release
+   candidate.
+4. pushes the release candidate 
+
+Notes:
+
+1. Docker images in `nuvladev` with `latest` tag are a subject to regular
+   (nightly) system tests. A separate docker compose file should be used for
+   this purpose.
+2. Cleanup of the old release candidate images in `nuvladev` should be
+   implemented.
+
+## Release decision process
+
+The decision on when and what can be released is done through the human
+interaction between Component Owners and Nuvla Product Owner. Release Manager
+gets notified about when and what needs to be released, then his only job is 
+to perform the release process following a predefined procedure.
+
+### Roles and responsibilities regarding release
+
+**Nuvla Product Owner**
+
+* responsible for planning of features for MAJOR and MINOR of Nuvla
+* decides on what and when to release with participation from Component Owners
+
+**Component Owner**
+
+* coordinates with Nuvla Product Owner and other Component Owners when and what
+  to release
+* sets component version number for release
+* on component release provides changelog and documentation
+* creates a tag in Git with the version number intended to be released
+* responsible for PATCH versions planning and release
+
+**Release Manager**
+
+* doesn't make decisions on what and when to release
+* only responsible for the execution of the release process
+
+
+## Release process
+
+Release Manager
+
+* receives component internal release notifications from Component Owners
+* tracks received per-component release notifications and compares with the
+  planned ones for the current Nuvla Milestone
+* when all the components planned for the upcoming Nuvla release are released:
+    * checks the existence of the changelog and documentation per component
+    * updates staging docker-compose regarding any configuration changes and
+      version numbers
+    * runs system tests on staging infrastructure. On success:
+        * sets released component version numbers in Nuvla production
+          docker-compose
+        * writes release notes
+        * triggers the release process - rebuilding / re-tagging of release
+          candidate Docker Images from `nuvladev` to production ones in `nuvla`
+        * publishes release notes
+
+## Sequence diagram of the release process
+
+
+
+## Package and Repository Diagram
+![package-and-repo-diagram.png](package-and-repo-diagram.png)
