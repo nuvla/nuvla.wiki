@@ -111,7 +111,7 @@ to perform the release process following a predefined procedure.
 * sets component version number for release
 * on component release provides changelog and documentation
 * creates a tag in Git with the version number intended to be released
-* responsible for PATCH versions planning and release
+* responsible for `PATCH` versions planning and release
 
 **Release Manager**
 
