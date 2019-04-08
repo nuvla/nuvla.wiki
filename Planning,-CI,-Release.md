@@ -140,6 +140,9 @@ Release Manager
 
 ## Sequence Diagram of the Release Process
 
+## Milestones, Dev, Release
+
+![ms-dev-rel](https://user-images.githubusercontent.com/353767/55735278-50f27b80-5a21-11e9-83c1-afd6a19b7980.png)
 
 
 ## Package and Repository Diagram
