@@ -138,7 +138,7 @@ Release Manager
           candidate Docker Images from `nuvladev` to production ones in `nuvla`
         * publishes release notes
 
-## Sequence diagram of the release process
+## Sequence Diagram of the Release Process
 
 
 
