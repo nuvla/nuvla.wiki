@@ -143,4 +143,4 @@ Release Manager
 
 
 ## Package and Repository Diagram
-![package-and-repo-diagram.png](package-and-repo-diagram.png)
+![package-and-repo-diagram](https://user-images.githubusercontent.com/353767/55733808-bf820a00-5a1e-11e9-8131-a43337f3a938.png)
