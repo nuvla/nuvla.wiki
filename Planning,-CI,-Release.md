@@ -1,6 +1,5 @@
 # Nuvla processes: Planning, CI, Release
 
-
 ## Common Guidelines
 
 The guidelines are generic and applicable to all components of Nuvla, including
@@ -91,10 +90,10 @@ Depending on the component, it should have at least one of the following tests
 * Artifacts that are executables must be packaged as Docker images. A
   documentation should be provided along with the image artifact on how to
   integrate it into a multi-component deployment.
-* If required, artifacts should be published into other artifact distribution 
+* If needed, artifacts should be published into other artifact distribution 
   systems.
-* On each release, Component Owner must publish changelog and updated
-  documentation of the public API.
+* On each release, component must publish changelog and updated
+  documentation of its public API.
 
 ## Release decision process
 
