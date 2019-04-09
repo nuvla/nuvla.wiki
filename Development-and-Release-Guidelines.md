@@ -146,7 +146,7 @@ Release Manager
 
 Example of MS planning, dev and release when high-level component is Nuvla.
 
-![ms-dev-rel](https://user-images.githubusercontent.com/353767/55735278-50f27b80-5a21-11e9-83c1-afd6a19b7980.png)
+![ms-dev-rel](https://user-images.githubusercontent.com/353767/55836268-5e416000-5b1e-11e9-91e9-54363d09d902.png)
 
 ### Tagging in Git and generating Docker image artifacts
 
