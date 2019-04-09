@@ -121,7 +121,7 @@ the release process following a predefined procedure.
 * Doesn't make decisions on what and when to release.
 * Only responsible for the execution of the release process.
 
-## Release process
+## Example: Nuvla Component Release Process
 
 Release Manager
 
