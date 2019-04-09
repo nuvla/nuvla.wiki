@@ -1,19 +1,71 @@
 # Nuvla processes: Planning, CI, Release
 
+
+## Common Guidelines
+
+Below `Component` is each Nuvla component including Nuvla itself.
+
+Each component should follow the following guidelines for planning,
+development, testing and release.
+
+**Planning**
+
+* Have publicly available and up to date release plan.
+* Use semantic versioning for releases.
+* Component Owner should be invited to participate in the planing of any
+  backwards incompatible changes (`MAJOR` version) and new backwards compatible
+  functionality (`MINOR` version) of any component his component is related to.
+* Planning meeting should be held each time after `MAJOR` or `MINOR` release is
+  made.
+* Results of the planning, as roadmap with milestones for `MAJOR` and `MINOR`
+  versions, should be published and kept up to date. 
+
+**Development**
+
+The following guidelines must be common for all components.
+
+* Maintain publicly available and up to date 
+   * development guidelines,
+   * changelog,
+   * documentation of the component public API.
+* Use trunk based development.
+* Use short-lived feature branches.
+* Use semantic versioning.
+* Conduct demo and retrospection meetings.
+
+**Testing**
+
+Depending on the component, it should have at least one of the following tests
+
+* unit
+* integration
+* functional
+* system
+
+**Release**
+
+* Repositories can produce one or more different artifacts. E.g.: library as
+  .jar or tarball, executable .jar or other binaries, configuration files.
+* Artifacts that are executables must be packaged as Docker images. A
+  documentation should be provided along with the image artifact on how to
+  integrate it into a multi-component deployment.
+* On each release, Component Owner must publish changelog and updated
+  documentation of the public API.
+
 ## Versioning
 
 Versioning is used for communicating of intentions to the users.
 
-Semantic versioning - `MAJOR.MINOR.PATCH` - is used for Nuvla and each of its
-components. Versions are separate for Nuvla and per component. Components are 
-considered as separately developed ones with a logical dependency between them. 
+Semantic versioning - `MAJOR.MINOR.PATCH` - must be used for every component.
+All components are considered as separately developed ones with a logical
+dependency between them.
 
 * `MAJOR` - any backwards incompatible changes.
 * `MINOR` - new, backwards compatible functionality.
 * `PATCH` - backwards compatible bug fixes, refactors.
 
-This semantics behind the version numbers must be applied internally between the
-Nuvla components as well.
+The above semantics behind the version numbers must be applied across all the
+components: publicly facing or internal.
 
 ## Release regularity
 
@@ -21,17 +73,9 @@ There will be no regularly scheduled in time releases.
 
 Releases will be made whenever 
 
-* planned functionality is implemented and ready for release (`MAJOR` or `MINOR` 
-  version), or
+* planned functionality is implemented and ready for release (`MAJOR` or
+  `MINOR` version), or
 * patch or an improvement needs to be rolled out (`PATCH` version).
-
-## Planing
-
-Planning meeting for Nuvla features should be held each time after `MAJOR` or
-`MINOR` release is made.
-
-Results of the planning, as roadmap with milestones for `MAJOR` and `MINOR`
-versions, should be published and kept updated on Nuvla wiki.
 
 ### Nuvla roadmap
 
