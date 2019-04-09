@@ -96,46 +96,13 @@ Depending on the component, it should have at least one of the following tests
 * On each release, Component Owner must publish changelog and updated
   documentation of the public API.
 
-## CI
-
-The final result of building of a component in CI is a Docker image.
-
-### Tagging in Git and Docker Images
-
-On merge of a pull request to master from a feature or a fix branch a new
-Docker image artifact is built. This image gets tagged as
-`nuvladev/<C>:latest`. A set of system tests can be performed at this stage
-with the produced image and other `latest` ones from `nuvladev`.
-
-When all the planned features for the component in the current Milestone are
-implemented and tested, Component Owner initiates internal release of the
-component:
-
-1. creates a git tag (as `M.M.P`) on `master` branch.
-2. bumps up the component version number depending on the planned features
-   (`MAJOR` or `MINOR`) / improvements (`PATCH`) for the next release. (NB!
-   This assumes the planning was already done for the next Nuvla Milestone or
-   component internal release.)
-3. triggers the rebuild of the `nuvladev/<C>:latest` Docker image. Updates in
-   the image are done to the image labels (meta-data) only. The new image is
-   tagged as `nuvladev/<C>:M.M.R`. This image is considered a release
-   candidate.
-4. pushes the release candidate 
-
-Notes:
-
-1. Docker images in `nuvladev` with `latest` tag are a subject to regular
-   (nightly) system tests. A separate docker compose file should be used for
-   this purpose.
-2. Cleanup of the old release candidate images in `nuvladev` should be
-   implemented.
-
 ## Release decision process
 
 The decision on when and what should be released is done through the human
-interaction between Component Owners and Nuvla Product Owner. Release Manager
-gets notified about when and what needs to be released, then his only job is 
-to perform the release process following a predefined procedure.
+interaction between owners of the components. 
+
+Release Manager gets notified about when and what needs to be released, then 
+his only job is to perform the release process following a predefined procedure.
 
 ### Roles and responsibilities regarding release
 
@@ -180,10 +147,50 @@ Release Manager
 
 ## Sequence Diagram of the Release Process
 
-## Milestones, Dev, Release
+## Example of MS planning, dev and release
+
+Example of MS planning, dev and release when high-level component is Nuvla.
 
 ![ms-dev-rel](https://user-images.githubusercontent.com/353767/55735278-50f27b80-5a21-11e9-83c1-afd6a19b7980.png)
 
+### Tagging in Git and generating Docker image artifacts
+
+Below are the procedures for a component with an executable artifact that 
+should be delivered as a Docker image.
+
+**Merging features from feature branches**
+
+On merge of a pull request to master from a feature or a fix branch a new
+Docker image artifact gets built. This image gets tagged as
+`nuvladev/<C>:latest`. 
+
+A set of system tests can be performed at this stage with the produced image 
+and other `latest` ones from `nuvladev`.
+
+**Creating component release candidate**
+
+When all the planned features for the component in the current Milestone are
+implemented and tested, the release process of the component gets 
+initiated. This is done 
+
+1. creates a git tag (as `M.M.P`) on `master` branch.
+2. bumps up the component version number depending on the planned features
+   (`MAJOR` or `MINOR`) / improvements (`PATCH`) for the next release. (NB!
+   This assumes the planning was already done for the next Nuvla Milestone or
+   component internal release.)
+3. triggers the rebuild of the `nuvladev/<C>:latest` Docker image. Updates in
+   the image are done to the image labels (meta-data) only. The new image is
+   tagged as `nuvladev/<C>:M.M.R`. This image is considered a release
+   candidate.
+4. pushes the release candidate 
+
+Notes:
+
+1. Docker images in `nuvladev` with `latest` tag are a subject to regular
+   (nightly) system tests. A separate docker compose file should be used for
+   this purpose.
+2. Cleanup of the old release candidate images in `nuvladev` should be
+   implemented.
 
 ## Package and Repository Diagram
 ![package-and-repo-diagram](https://user-images.githubusercontent.com/353767/55733808-bf820a00-5a1e-11e9-8131-a43337f3a938.png)
