@@ -24,9 +24,19 @@ dependencies between them.
 The above semantics behind the version numbers must be applied across all the
 components: publicly facing or internal.
 
-### Planning: roadmap and milestones
+### Release regularity
 
-* Each component must have publicly available and up to date release plan.
+There will be no regularly scheduled in time releases for components.
+
+Releases will be made whenever 
+
+* planned functionality is implemented and ready for release (`MAJOR` or
+  `MINOR` version), or
+* patch or an improvement needs to be rolled out (`PATCH` version).
+
+### Planning: roadmap, milestones and tasks
+
+* Each component must have publicly available and up to date release plan - roadmap.
 * Use version semantics for planning releases.
 * Component Owner should be invited to participate in the planing of any
   backwards incompatible changes (`MAJOR` version) and new backwards compatible
@@ -34,13 +44,14 @@ components: publicly facing or internal.
 * Planning meeting should be held each time after `MAJOR` or `MINOR` release is
   made.
 * Results of the planning, as roadmap with milestones for `MAJOR` and `MINOR`
-  versions, should be published and kept up to date. 
+  versions, should be published and kept up to date.
 * Internal component improvements that fall under `PATCH` version (something that
   doesn't change the public API, e.g.: bug fixes, refactors) are internally
   planned by the Component Owner.
 
 The breakdown of the result of the planning of a Milestone is the following:
 
+* A Milestone defines target version number.
 * A Milestone consist of Epics.
 * Epic consists of one or more User Stories.
 * User Story is something of a value to a user. User Stories are mapped on 
@@ -84,16 +95,6 @@ Depending on the component, it should have at least one of the following tests
   systems.
 * On each release, Component Owner must publish changelog and updated
   documentation of the public API.
-
-### Release regularity
-
-There will be no regularly scheduled in time releases for components.
-
-Releases will be made whenever 
-
-* planned functionality is implemented and ready for release (`MAJOR` or
-  `MINOR` version), or
-* patch or an improvement needs to be rolled out (`PATCH` version).
 
 ## CI
 
