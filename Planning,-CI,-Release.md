@@ -14,8 +14,8 @@ development, testing and release.
 Versioning is used for communicating of intentions to the users.
 
 Semantic versioning - `MAJOR.MINOR.PATCH` - must be used for every component.
-All components are considered as separately developed ones with certain 
-dependencies between them.
+Each component is considered as a separately developed one with certain 
+dependencies to other components.
 
 * `MAJOR` - any backwards incompatible changes.
 * `MINOR` - new, backwards compatible functionality.
@@ -26,9 +26,9 @@ components: publicly facing or internal.
 
 ### Release regularity
 
-There will be no regularly scheduled in time releases for components.
+Component is not expected to have regularly scheduled in time releases.
 
-Releases will be made whenever 
+Releases are made whenever 
 
 * planned functionality is implemented and ready for release (`MAJOR` or
   `MINOR` version), or
