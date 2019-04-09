@@ -51,15 +51,15 @@ Releases are made whenever
 
 The breakdown of the result of the planning of a Milestone is the following:
 
-* A Milestone defines target version number.
+* A Milestone sets target version number.
 * A Milestone consist of Epics.
-* Epic consists of one or more User Stories.
-* User Story is something of a value to a user. User Stories are mapped on 
-  component features and turned into Tasks. Big Tasks, in turn, can be broken 
-  into Sub-Tasks.
+* Epic consists of one or more User Stories. User Story is something of a value 
+  to a user.
+* User Stories are mapped on component features and turned into Tasks. Large 
+  Tasks, in turn, can be broken into Sub-Tasks.
 
 Some high-level User Stories can map either to one or multiple Tasks on one 
-or multiple components. Hence, components should be using tasks management tool 
+or multiple components. Hence, components must be using tasks management tool 
 that allows to represent and browse the mutual relationship in both directions.
 
 ### Development
