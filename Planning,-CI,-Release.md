@@ -1,9 +1,9 @@
-# Nuvla processes: Planning, CI, Release
+# Nuvla Development and Release Guidelines
 
 ## Common Guidelines
 
-The guidelines are generic and applicable to all components of Nuvla, including
-Nuvla itself as the high level integration component (product).
+The following guidelines are generic and applicable to all components of Nuvla, 
+including Nuvla itself as the high level integration level component (product).
 
 Each component should follow the following guidelines for planning,
 development, testing and release.
@@ -36,7 +36,7 @@ Releases are made whenever
 ### Planning: roadmap, milestones and tasks
 
 * Each component must have publicly available and up to date release plan - roadmap.
-* Use version semantics for planning releases.
+* Each component must use version semantics for planning releases.
 * Component Owner should be invited to participate in the planing of any
   backwards incompatible changes (`MAJOR` version) and new backwards compatible
   functionality (`MINOR` version) of any component his component is related to.
@@ -62,12 +62,12 @@ that allows to represent and browse the mutual relationship in both directions.
 
 ### Development
 
-The following guidelines must be common for all components.
+The following guidelines must be applied by all components.
 
 * Maintain publicly available and up to date 
    * development guidelines,
    * changelog,
-   * documentation of the component public API.
+   * documentation of the component's public API.
 * Use trunk based development.
 * Use short-lived feature branches.
 * Use semantic versioning.
@@ -75,7 +75,8 @@ The following guidelines must be common for all components.
 
 ### Testing
 
-Depending on the component, it should have at least one of the following tests
+Depending on the component, it must implement tests from at least one of the 
+following test types
 
 * unit
 * integration
@@ -99,8 +100,9 @@ Depending on the component, it should have at least one of the following tests
 The decision on when and what should be released is done through the human
 interaction between owners of the components. 
 
-Release Manager gets notified about when and what needs to be released, then 
-his only job is to perform the release process following a predefined procedure.
+After a decision to release is made, a Release Manager gets notified about 
+when and what needs to be released. After that his only job is to perform 
+the release process following a predefined procedure.
 
 ### Roles and responsibilities regarding release
 
