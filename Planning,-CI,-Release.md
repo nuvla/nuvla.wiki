@@ -104,25 +104,20 @@ his only job is to perform the release process following a predefined procedure.
 
 ### Roles and responsibilities regarding release
 
-**Nuvla Product Owner**
-
-* responsible for planning of features for MAJOR and MINOR of Nuvla
-* decides on what and when to release with participation from Component Owners
-
 **Component Owner**
 
-* coordinates with Nuvla Product Owner and other Component Owners when and what
-  to release
-* sets component version number for release
-* on component release provides changelog and documentation
-* creates a tag in Git with the version number intended to be released
-* responsible for `PATCH` versions planning and release
+* Decides on what and when to release with participation from owners of other 
+  components.
+* Coordinates with other Component Owners when and what to release.
+* Sets component version number for release.
+* On component release provides changelog and documentation.
+* Creates a tag in Git with the version number intended to be released (release candidate).
+* Responsible for `PATCH` versions planning and release.
 
 **Release Manager**
 
-* doesn't make decisions on what and when to release
-* only responsible for the execution of the release process
-
+* Doesn't make decisions on what and when to release.
+* Only responsible for the execution of the release process.
 
 ## Release process
 
