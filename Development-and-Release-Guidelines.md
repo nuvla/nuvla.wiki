@@ -1,4 +1,4 @@
-# Nuvla Development and Release Guidelines
+# Development and Release Guidelines
 
 ## Common Guidelines
 
