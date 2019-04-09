@@ -3,15 +3,31 @@
 
 ## Common Guidelines
 
-Below `Component` is each Nuvla component including Nuvla itself.
+The guidelines are generic and applicable to all components of Nuvla, including
+Nuvla itself as the high level integration component (product).
 
 Each component should follow the following guidelines for planning,
 development, testing and release.
 
-**Planning**
+### Versioning
 
-* Have publicly available and up to date release plan.
-* Use semantic versioning for releases.
+Versioning is used for communicating of intentions to the users.
+
+Semantic versioning - `MAJOR.MINOR.PATCH` - must be used for every component.
+All components are considered as separately developed ones with certain 
+dependencies between them.
+
+* `MAJOR` - any backwards incompatible changes.
+* `MINOR` - new, backwards compatible functionality.
+* `PATCH` - backwards compatible bug fixes, refactors.
+
+The above semantics behind the version numbers must be applied across all the
+components: publicly facing or internal.
+
+### Planning: roadmap and milestones
+
+* Each component must have publicly available and up to date release plan.
+* Use version semantics for planning releases.
 * Component Owner should be invited to participate in the planing of any
   backwards incompatible changes (`MAJOR` version) and new backwards compatible
   functionality (`MINOR` version) of any component his component is related to.
@@ -19,8 +35,23 @@ development, testing and release.
   made.
 * Results of the planning, as roadmap with milestones for `MAJOR` and `MINOR`
   versions, should be published and kept up to date. 
+* Internal component improvements that fall under `PATCH` version (something that
+  doesn't change the public API, e.g.: bug fixes, refactors) are internally
+  planned by the Component Owner.
 
-**Development**
+The breakdown of the result of the planning of a Milestone is the following:
+
+* A Milestone consist of Epics.
+* Epic consists of one or more User Stories.
+* User Story is something of a value to a user. User Stories are mapped on 
+  component features and turned into Tasks. Big Tasks, in turn, can be broken 
+  into Sub-Tasks.
+
+Some high-level User Stories can map either to one or multiple Tasks on one 
+or multiple components. Hence, components should be using tasks management tool 
+that allows to represent and browse the mutual relationship in both directions.
+
+### Development
 
 The following guidelines must be common for all components.
 
@@ -33,7 +64,7 @@ The following guidelines must be common for all components.
 * Use semantic versioning.
 * Conduct demo and retrospection meetings.
 
-**Testing**
+### Testing
 
 Depending on the component, it should have at least one of the following tests
 
@@ -42,63 +73,27 @@ Depending on the component, it should have at least one of the following tests
 * functional
 * system
 
-**Release**
+### Release
 
 * Repositories can produce one or more different artifacts. E.g.: library as
   .jar or tarball, executable .jar or other binaries, configuration files.
 * Artifacts that are executables must be packaged as Docker images. A
   documentation should be provided along with the image artifact on how to
   integrate it into a multi-component deployment.
+* If required, artifacts should be published into other artifact distribution 
+  systems.
 * On each release, Component Owner must publish changelog and updated
   documentation of the public API.
 
-## Versioning
+### Release regularity
 
-Versioning is used for communicating of intentions to the users.
-
-Semantic versioning - `MAJOR.MINOR.PATCH` - must be used for every component.
-All components are considered as separately developed ones with a logical
-dependency between them.
-
-* `MAJOR` - any backwards incompatible changes.
-* `MINOR` - new, backwards compatible functionality.
-* `PATCH` - backwards compatible bug fixes, refactors.
-
-The above semantics behind the version numbers must be applied across all the
-components: publicly facing or internal.
-
-## Release regularity
-
-There will be no regularly scheduled in time releases.
+There will be no regularly scheduled in time releases for components.
 
 Releases will be made whenever 
 
 * planned functionality is implemented and ready for release (`MAJOR` or
   `MINOR` version), or
 * patch or an improvement needs to be rolled out (`PATCH` version).
-
-### Nuvla roadmap
-
-Approach is based on milestones. A milestone consist of Epics. Each Epic
-consists of User Stories. User Story is something of a value to a user.
-
-User Stories are mapped on Nuvla components and turned into Tasks. Tasks can be
-broken into Sub-Tasks.
-
-User Story on Nuvla can map either to one or multiple Tasks on one or multiple
-components. Hence, there should be a way, via using an appropriate tasks 
-management tool, to represent the mutual relation and be able to browse it in 
-both directions.
-
-### Component roadmap
-
-Component roadmap depends on Nuvla roadmap with respect to features for `MAJOR` 
-and `MINOR` version numbers.
-
-Internal component improvements that fall under `PATCH` version (something that
-doesn't change the public API, e.g.: bug fixes, refactors) are internally
-planned by the Component Owner. This planning takes into account Nuvla roadmap 
-and prioritizes in favor of the latter.
 
 ## CI
 
@@ -136,7 +131,7 @@ Notes:
 
 ## Release decision process
 
-The decision on when and what can be released is done through the human
+The decision on when and what should be released is done through the human
 interaction between Component Owners and Nuvla Product Owner. Release Manager
 gets notified about when and what needs to be released, then his only job is 
 to perform the release process following a predefined procedure.
