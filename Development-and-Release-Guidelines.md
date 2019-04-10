@@ -3,10 +3,10 @@
 ## Common Guidelines
 
 The following guidelines are generic and applicable to all components of Nuvla, 
-including Nuvla itself as the high level integration level component (product).
+including Nuvla itself as the high level integration component.
 
-Each component should follow the following guidelines for planning,
-development, testing and release.
+Each component should follow the guidelines for planning, development, testing 
+and release.
 
 ### Versioning
 
@@ -27,7 +27,7 @@ components: publicly facing or internal.
 
 Component is not expected to have regularly scheduled in time releases.
 
-Releases are made whenever 
+Releases are made when 
 
 * planned functionality is implemented and ready for release (`MAJOR` or
   `MINOR` version), or
