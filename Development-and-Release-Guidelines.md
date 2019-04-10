@@ -142,7 +142,7 @@ Release Manager
 
 ## Sequence Diagram of Component Release
 
-![rel-sequence](https://user-images.githubusercontent.com/353767/55857462-87d5a800-5b6d-11e9-8990-287ac271af72.png)
+![rel-sequence](https://user-images.githubusercontent.com/353767/55857638-eac73f00-5b6d-11e9-89d0-12ee6b2f782f.png)
 
 ## Sequence Diagram of Nuvla Release
 
