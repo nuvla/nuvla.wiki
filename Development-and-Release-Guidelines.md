@@ -130,21 +130,21 @@ the release process following a predefined procedure.
 ![nuvla-rel-sequence](https://user-images.githubusercontent.com/353767/55860094-c2424380-5b73-11e9-9737-4f9f6b15bae7.png)
 
 
-* Nuvla Owner receives component internal release notifications from Component Owners.
+* Nuvla Owner receives component release notifications from Component Owners.
 * Nuvla Owner tracks received per-component release notifications and compares with the
   planned ones for the current Nuvla Milestone `X.Y.Z`.
 * When all the components planned for the upcoming Nuvla `X.Y.Z` release are released, 
-  Nuvla Owner notifies Nuvla Release Manager that the release can be started.
-* Nuvla Release Manager start Nuvla release:
-    * checks the existence of the changelog and documentation per component
+  Nuvla Owner notifies Nuvla Release Manager that the release can be made.
+* Nuvla Release Manager starts Nuvla release:
+    * checks the existence of the changelog and documentation per component;
     * updates Nuvla docker-compose regarding any configuration changes and
-      component version numbers
+      component version numbers;
     * runs system tests on staging infrastructure. On success:
-        * writes release notes
-        * tags `X.Y.Z` release (docker-compose)
-        * publishes release notes
+        * writes release notes;
+        * tags `X.Y.Z` release (docker-compose);
+        * publishes release notes.
 
-## Example of MS planning, dev and release
+## Example of MS planning, component development and Nuvla release
 
 Example of MS planning, dev and release when high-level component is Nuvla.
 
