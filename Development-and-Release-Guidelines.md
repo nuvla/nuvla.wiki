@@ -140,7 +140,11 @@ Release Manager
           candidate Docker Images from `nuvladev` to production ones in `nuvla`
         * publishes release notes
 
-## Sequence Diagram of the Release Process
+## Sequence Diagram of Component Release
+
+![rel-sequence](https://user-images.githubusercontent.com/353767/55857462-87d5a800-5b6d-11e9-8990-287ac271af72.png)
+
+## Sequence Diagram of Nuvla Release
 
 ## Example of MS planning, dev and release
 
