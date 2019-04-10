@@ -146,6 +146,8 @@ Release Manager
 
 ## Sequence Diagram of Nuvla Release
 
+![nuvla-rel-sequence](https://user-images.githubusercontent.com/353767/55860094-c2424380-5b73-11e9-9737-4f9f6b15bae7.png)
+
 ## Example of MS planning, dev and release
 
 Example of MS planning, dev and release when high-level component is Nuvla.
