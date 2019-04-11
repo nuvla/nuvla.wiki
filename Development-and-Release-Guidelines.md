@@ -56,9 +56,10 @@ The breakdown of the result of the planning of a Milestone is the following:
 * User Stories are mapped on component features and turned into Tasks. Large 
   Tasks, in turn, can be broken into Sub-Tasks.
 
-Some high-level User Stories can map either to one or multiple Tasks on one 
-or multiple components. Hence, components must be using tasks management tool 
-that allows to represent and browse the mutual relationship in both directions.
+User Stories on certain components can map either to one or multiple Tasks on 
+one or more other components. Hence, components must be using tasks management 
+tool that helps to represent and browse the mutual relationship in both 
+directions.
 
 ### Development
 
