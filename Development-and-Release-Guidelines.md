@@ -10,6 +10,8 @@ and release.
 
 ### Versioning
 
+This is the result of [[0003 Versioning]] decision.
+
 Versioning is used for communicating of intentions to the users.
 
 Semantic versioning - `MAJOR.MINOR.PATCH` - must be used for every component.
