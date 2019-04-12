@@ -10,7 +10,7 @@ and release.
 
 ### Versioning
 
-This is the result of [[0003 Versioning]] decision.
+This is the result of [[0003: Versioning]] decision.
 
 Versioning is used for communicating of intentions to the users.
 
