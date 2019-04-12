@@ -35,9 +35,10 @@ Releases are made when
 
 ### Planning: roadmap, milestones and tasks
 
-* Each component must have publicly available and up to date release plan - roadmap.
+* Each component must have publicly available and up to date release plan -
+  roadmap.
 * Each component must use version semantics for planning releases.
-* Component Owner should be invited to participate in the planing of any
+* Component Coordinator should be invited to participate in the planing of any
   backwards incompatible changes (`MAJOR` version) and new backwards compatible
   functionality (`MINOR` version) of any component his component is related to.
 * Planning meeting should be held each time after `MAJOR` or `MINOR` release is
@@ -46,7 +47,7 @@ Releases are made when
   versions, should be published and kept up to date.
 * Internal component improvements that fall under `PATCH` version (something that
   doesn't change the public API, e.g.: bug fixes, refactors) are internally
-  planned by the Component Owner.
+  planned by the Component Coordinator.
 
 The breakdown of the result of the planning of a Milestone is the following:
 
@@ -107,14 +108,15 @@ the release process following a predefined procedure.
 
 ### Roles and responsibilities regarding release
 
-**Component Owner**
+**Component Coordinator**
 
 * Decides on what and when to release with participation from owners of other 
   components.
-* Coordinates with other Component Owners when and what to release.
+* Coordinates with other Component Coordinators when and what to release.
 * Sets component version number for release.
 * On component release provides changelog and documentation.
-* Creates a tag in Git with the version number intended to be released (release candidate).
+* Creates a tag in Git with the version number intended to be released (release
+  candidate).
 * Responsible for `PATCH` versions planning and release.
 
 **Release Manager**
@@ -122,20 +124,28 @@ the release process following a predefined procedure.
 * Doesn't make decisions on what and when to release.
 * Only responsible for the execution of the release process.
 
-## Sequence Diagram of Component Release
+## Component Release
 
-![rel-sequence](https://user-images.githubusercontent.com/353767/55857638-eac73f00-5b6d-11e9-89d0-12ee6b2f782f.png)
+![rel-sequence](media/comp-release.png)
 
-## Sequence Diagram of Nuvla Release
+**TODO:**
 
-![nuvla-rel-sequence](https://user-images.githubusercontent.com/353767/55860094-c2424380-5b73-11e9-9737-4f9f6b15bae7.png)
+* add sequence diagram for generation and publication of artifacts that are not
+  Docker images. Example: tarball with Python API released and published to
+  PyPi.
+
+## Nuvla Release
+
+![nuvla-rel-sequence](media/nuvla-release.png)
 
 
-* Nuvla Owner receives component release notifications from Component Owners.
-* Nuvla Owner tracks received per-component release notifications and compares with the
-  planned ones for the current Nuvla Milestone `X.Y.Z`.
-* When all the components planned for the upcoming Nuvla `X.Y.Z` release are released, 
-  Nuvla Owner notifies Nuvla Release Manager that the release can be made.
+* Nuvla Coordinator receives component release notifications from Component
+  Coordinators.
+* Nuvla Coordinator tracks received per-component release notifications and
+  compares with the planned ones for the current Nuvla Milestone `X.Y.Z`.
+* When all the components planned for the upcoming Nuvla `X.Y.Z` release are
+  released, Nuvla Coordinator notifies Nuvla Release Manager that the release
+  can be made.
 * Nuvla Release Manager starts Nuvla release:
     * checks the existence of the changelog and documentation per component;
     * updates Nuvla docker-compose regarding any configuration changes and
@@ -145,11 +155,17 @@ the release process following a predefined procedure.
         * tags `X.Y.Z` release (docker-compose);
         * publishes release notes.
 
+## NuvlaBox Release
+
+**TODO:** 
+
+* add sequence diagram.
+
 ## Example of MS planning, component development and Nuvla release
 
 Example of MS planning, dev and release when high-level component is Nuvla.
 
-![ms-dev-rel](https://user-images.githubusercontent.com/353767/55836268-5e416000-5b1e-11e9-91e9-54363d09d902.png)
+![ms-dev-rel](media/example-comps-dev-release.png)
 
 ### Tagging in Git and generating Docker image artifacts
 
@@ -191,4 +207,4 @@ Notes:
    implemented.
 
 ## Package and Repository Diagram
-![package-and-repo-diagram](https://user-images.githubusercontent.com/353767/55733808-bf820a00-5a1e-11e9-8131-a43337f3a938.png)
+![package-and-repo-diagram](media/pkgs-and-repos.png)
