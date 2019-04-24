@@ -21,7 +21,7 @@ image is available for A. or B.
 
 c. Users apply the following actions on the notification:
    1. dismiss current notification,
-   2. postpone current notification,
+   2. defer current notification,
    3. dismiss and reschedule the notification.
 
 ## Design
@@ -39,16 +39,16 @@ Implements requirement c.1.
 The notification (`/notification/<id>`) is simply deleted. The service
 continues generating notifications with the predefined schedule.
 
-### Postpone Notification
+### Defer Notification
 
 Implements requirement c.2.
 
-The notification gets postponed by updating a field (say `not-before`) with the
+The notification gets defered by updating a field (say `not-before`) with the
 time until which the user has silenced this notification. This corresponds to
 action `5` on the figure below. This assumes `/notification/<id>` resource is
 editable.
 
-![new-img-ver-notif-postone](media/new-img-ver-notif-postpone.png)
+![new-img-ver-notif-defer](media/new-img-ver-notif-defer.png)
 
 Comments:
 
