@@ -28,6 +28,11 @@ notification, postpone current notification and/or dismiss with reschedule.
   notification resources. NB! As of the time of writing, neither subscription
   nor notification resource exists in Nuvla v2.0.
 
+### Notification Postpone 
+
+![new-img-ver-notif-postone](media/new-img-ver-notif-postpone.png)
+
+
 ### Subscription Update
 
 ![new-img-ver-notif-update-subscr](media/new-img-ver-notif-update-subscr.png)
