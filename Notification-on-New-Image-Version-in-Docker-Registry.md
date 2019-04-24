@@ -1,6 +1,6 @@
 ## Use-cases
 
-Provide notification on new images in docker registry and consider two docker image related notification use-cases:
+Provide notification on new image version in docker registry and consider two docker image related notification use-cases:
 
 A. On a component: For an image with a tag being a semantic version number - we are able to check for a new image tag in the registry.
 
