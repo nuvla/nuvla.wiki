@@ -30,6 +30,8 @@ Base the implementation on job resource, job agents, subscription and
 notification resources. NB! As of the time of writing, neither subscription nor
 notification resource exists in Nuvla v2.0.
 
+Notification can have an optional callback action associated with it.
+
 The following implementations can be identified.
 
 ### Dismiss Notification
@@ -72,6 +74,10 @@ Comments:
 
 1. Requires implementation of `/subscription` resource.
 2. Existence of `/subscription` resource enables opt-in/-out workflow.
+
+### Apply action associated with notification
+
+![new-img-ver-notif-apply](media/new-img-ver-notif-apply.png)
 
 ### Notes
 
