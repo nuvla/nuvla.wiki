@@ -210,3 +210,8 @@ Notes:
 
 ## Package and Repository Diagram
 ![package-and-repo-diagram](media/pkgs-and-repos.png)
+
+### NuvlaBox
+
+![package-and-repo-diagram-nb](media/pkgs-and-repos-nb.png)
+
