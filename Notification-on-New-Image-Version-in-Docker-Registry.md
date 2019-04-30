@@ -45,7 +45,7 @@ continues generating notifications with the predefined schedule.
 
 Implements requirement c.2.
 
-The notification gets defered by updating a field (say `not-before`) with the
+The notification gets defered by updating a field (`hide-until`) with the
 time until which the user has silenced this notification. This corresponds to
 action `5` on the figure below. This assumes `/notification/<id>` resource is
 editable.
