@@ -22,8 +22,7 @@ to the virtual NuvlaBox.
 
  1. An account on nuv.la, configured with access to a cloud service.
     
- 2. An account on test.nuvla.io with access to credentials for a Swarm
-    infrastructure.
+ 2. An account on test.nuvla.io.
 
 ### Register NuvlaBox
 
