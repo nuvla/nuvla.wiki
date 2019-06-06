@@ -130,41 +130,6 @@ The instructions assume that you'll be using a Mac laptop.
     panel) to the port that you'll use for your RPi. Turn on the share
     on the left side of the panel.
 
-### RPi Configuration
-
- 1. Write the standard Ubuntu 18.04 RPi image to your SD card.
-
- 1. Put the card into your RPi.
-
- 1. Connect the RPi to your laptop with the internet cable.
-
- 1. Power the RPi and wait for it to boot.
-
- 1. Log into the RPi via SSH from your Mac.  The address will likely
-    be 192.168.2.2, but you may need to log in via the console to
-    verify the address.
- 
- 1. The initial username/password are ubuntu/ubuntu.  You'll have to
-    change the password on the first login.
-
- 1. You probably also want to configure an SSH key in both the
-    **ubuntu** and **root** accounts using passwords altogether.
-
- 1. Verify that you have external network access from the RPi.
-
-### NuvlaBox OS Installation
-
- 1. Push the "pre-install" script from the nuv.la virtual NuvlaBox
-    component to your RPi. 
-
- 1. As **root** (`sudo su -`), move the `install.sh` script to the
-    home of the root account.
-
- 1. Change the ownership and mode as necessary.
-
- 1. Install the NuvlaBox OS: `./install.sh arm64 2>&1 | tee
-    install.log`. **Be sure to include the "arm64" argument.**
-
 ### Nuvla Deployment
 
  1. Checkout with git the
@@ -189,23 +154,48 @@ The instructions assume that you'll be using a Mac laptop.
     - url: ssh://root@${hostname}:${tcp.22}
     - env. variable: AUTHORIZED_SSH_KEY (required)
 
-### NuvlaBox Registration
-
  1. Create a new nuvlabox resource (see instructions above).
+    Note the identifier for the nuvlabox resource.
 
- 1. Create the file `/etc/nuvlabox/nb.cfg` on the NuvlaBox with the
+### RPi Configuration
+
+ 1. Write the [NuvlaBox image](https://github.com/nuvlabox/nuvlabox/releases)
+    to your SD card. This is based on the standard Ubuntu 18.04 image
+    for Raspberry Pi. It is configured with all the NuvlaBox software.
+
+ 1. Mount the card on your laptop. create the file `nb.cfg`. 
+
+ 1. In the top directory of the mounted card (`system-boot`), 
+    create the file `/etc/nuvlabox/nb.cfg` on the NuvlaBox with the
     contents: 
     ```
     NUVLABOX_ID=nuvlabox/1159ae1f-8127-4d54-9866-781e02bf633d
     NUVLA_HOST=192.168.40.8
+    NUVLABOX_SSH_KEY="your 1 line public SSH key"
     ```
-    adjusting the id and IP address as necessary.
+    adjusting the id and IP address as necessary. The SSH key is
+    optional, but if provided, will install it in the ubuntu and
+    root accounts. 
 
- 1. Launch the registration process:
-    `/usr/local/sbin/nuvlabox-start.sh` from the home directory of the
-    root account.
+ 1. Eject the SD card from your laptop. 
 
- 1. Wait for the nuvlabox resource to enter "COMMISSIONED" status.
+ 1. Put the card into your RPi.
+
+ 1. Connect the RPi to your laptop with the internet cable.
+
+ 1. Power the RPi and wait for it to boot.
+
+### NuvlaBox Registration
+
+ 1. The boot process will automatically launch the registration
+    process. 
+
+ 1. Follow the status of the nuvlabox resource on Nuvla and 
+    wait for the nuvlabox resource to enter "COMMISSIONED" status.
+
+ 1. Check that a Swarm service was created as well as a credential.
+    This may take some additional time after it reaches the 
+    "COMMISSIONED" status. 
 
 ### Deploy Application
 
