@@ -27,8 +27,8 @@ c. Users apply the following actions on the notification:
 ## Design
 
 Base the implementation on job resource, job agents, subscription and
-notification resources. NB! As of the time of writing, neither subscription nor
-notification resource exists in Nuvla v2.0.
+notification resources. NB! On 6th Jun'19, subscription resource doesn't 
+exist in Nuvla v2.0.
 
 Notification can have an optional callback action associated with it.
 
