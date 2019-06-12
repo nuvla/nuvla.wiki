@@ -26,82 +26,80 @@ to the virtual NuvlaBox.
 
 ### Register NuvlaBox
 
- 1. Log into test.nuvla.io and copy your user identifier via the
-    profile page (see "details").
-    
- 1. Create a new nuvlabox resource on Nuvla via the API section of the
-    UI.
-    ```json
-    {
-      "version": 0,
-      "state": "NEW",
-      "owner": "user/a1c82bdd-6e6d-4735-8608-80ea244afb09",
-      "refresh-interval": 30
-    }
-    ```
-    replacing the "owner" value with your user identifier.
+ 1. Log into test.nuvla.io.
+ 
+ 1. Navigate to the "edge" section of the UI. 
 
-  1. Copy the id (resource identifier) of the created resource.  It
-     should look like `nuvlabox/8080188e-7671-4c61-8cf3-cf301cbcdabd`.
+ 1. Click on "add" and then on "NuvlaBox" in the dialog.  This creates
+    a new nuvlabox resource.
 
-  1. Log into nuv.la and navigate to the [virtual NuvlaBox
-     component](https://nuv.la/module/apps/Containers/docker-swarm/nuvlabox).
+ 1. Click on "Copy your NuvlaBox ID". 
 
-  1. Deploy this component with "test.nuvla.io" in the `nuvla_host`
+ 1. Log into nuv.la. 
+
+ 1. Navigate to the [virtual 
+    NuvlaBox](https://nuv.la/module/apps/Containers/docker-swarm/nuvlabox)
+    component.
+
+ 1. Deploy this component with "test.nuvla.io" in the `nuvla_host`
      field and with your nuvlabox id in the `nuvlabox_id` field.
 
-  1. When the deployment reaches the "Ready" state, you can refresh
-     the nuvlabox detail page in the API section. You should see that
-     the nuvlabox is in the "COMMISSIONED" state.
+ 1. Follow the deployment, both on nuv.la and on the "edge" page on
+    test.nuvla.io.
+
+ 1. When the deployment reaches the "Ready" state, you should see that
+    the nuvlabox is in the "COMMISSIONED" state.
 
 ### Deploy Application
 
-  1. On test.nuvla.io, navigate to the "apps" section.
+ 1. On test.nuvla.io, navigate to the "apps" section.
 
-  1. Select one of the example applications (Ubuntu, CentOS, Jupyter
-     Notebook, or RStudio) by clicking the "launch" button. Ubuntu is
-     chosen for the steps below.
+ 1. Select the ubuntu example applications by clicking the 
+    "launch" button on its card.
 
-  1. In the dialog panel, select the credential associated with your
-     nuvlabox. Check the credential description.
+ 1. In the dialog panel, select the credential associated with your
+    nuvlabox. Check the credential description.
 
-  1. In the environmental variables section, provide your public ssh
-     key.
+ 1. In the environmental variables section, provide your public ssh
+    key.
 
-  1. The "launch" button should be active; click it. You should be
-     redirected to the dashboard.
+ 1. The "launch" button should be active; click it. You should be
+    redirected to the dashboard.
 
-  1. When the deployment is "STARTED" and the green "ssh" button
-     appears, click on the "ssh" button to log into the machine.
+ 1. When the deployment is "STARTED" and the green "ssh" button
+    appears, click on the "ssh" button to log into the machine.
 
-  1. You be logged into a terminal on the container that you've
-     deployed. You are root and can do any configuration you'd like on
-     this container.
+ 1. You be logged into a terminal on the container that you've
+    deployed. You are root and can do any configuration you'd like on
+    this container.
 
-  1. When you're finished, return to the dashboard of test.nuvla.io.
+### Terminate Application
 
-  1. Click on the `x` on the card to terminate the container.
+ 1. When you're finished, return to the dashboard of test.nuvla.io.
 
-  1. When stopped it should disappear from the dashboard.  You can see
-     stopped containers by deactivating the "active only?" toggle.
+ 1. Click on the stop button in the upper, right-hand corner of the 
+    card to terminate the container.
 
-  1. If you do that, you'll see the application you deployed.  You can
-     click on the trash icon to delete completely the deployment.
+ 1. When stopped it should disappear from the dashboard.  You can see
+    stopped containers by deactivating the "active only?" toggle.
+
+ 1. If you do that, you'll see the application you deployed.  You can
+    click on the trash icon to delete the deployment resource 
+    completely.
 
 ### Decommission NuvlaBox
 
-  1. On the API panel, search for your nuvlabox and click on the id to
-     bring up the details page.
+ 1. On the "edge" page, search for your nuvlabox and click on the id to
+    bring up the details page.
 
-  1. At the top you should see the "decommission" action.  Click on
-     it.
+ 1. At the top you should see the "decommission" action.  Click on
+    it.
 
-  1. It should enter the "DECOMMISSIONING" state and then the
-     "DECOMMISSIONED" state.
+ 1. It should enter the "DECOMMISSIONING" state and then the
+    "DECOMMISSIONED" state.
 
-  1. Currently, only the administrator can delete a decommissioned
-     nuvlabox.
-
+ 1. Once in the "DECOMMISSIONED" state, you can delete the nuvlabox 
+    resource via the "delete" button.
 
 ## Raspberry Pi
 
