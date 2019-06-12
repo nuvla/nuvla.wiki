@@ -195,7 +195,7 @@ The instructions assume that you'll be using a Mac laptop.
     This may take some additional time after it reaches the 
     "COMMISSIONED" status. 
 
-### Deploy Application
+### Deploy/Terminate Application
 
 The instructions are exactly the same as for the virtual NuvlaBox demo.
 
