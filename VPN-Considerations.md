@@ -38,10 +38,17 @@
  - Does the technology need to run on "bare" metal or can it be fully containerized?
  - Does the technology support both IPv4 and IPv6?
 
-### IPSec (Swan)
+### IPsec (Swan)
+
+[IPsec](https://en.wikipedia.org/wiki/IPsec) provides a suite of protocols for securing communications at the IP Packet layer. There are many VPN implementations based on the IPsec protocols. One such implementation is [strongSwan](https://www.strongswan.org/).
 
 ### OpenVPN
 
+[OpenVPN](https://openvpn.net/) is probably the most well known Open Source VPN implementation.
+
 ### WireGuard
+
+[WireGuard](https://www.wireguard.com/) is a new VPN implementation that aims to be fast, lightweight, and secure. 
+
 
 
