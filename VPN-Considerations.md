@@ -1,7 +1,22 @@
 
 ## Motivation
 
+### Primary Purpose
+
+The primary purpose for integrated VPN support into the Nuvla ecosystem is to **simplify the network configuration** to facilitate access to services running on the edge. Without a VPN, access to edge services is challenging because in many deployment scenarios the edge device "owner" cannot modify the local network configuration. 
+
+Almost all networks now allow outbound (with return) connections on a limited number of well known ports. These can be reused for the VPN to allow the edge device to be seen with no or minimal changes to the local network. 
+
+A simplified network configuration requires:
+
+ - A single port to be open (with return) on the edge network.
+ - The 
+ 
+
  - What are the primary purposes of the VPN?
+
+### Secondary Purpose
+
  - What are the secondary purposes of the VPN?
 
 ## Entities
@@ -50,5 +65,9 @@
 
 [WireGuard](https://www.wireguard.com/) is a new VPN implementation that aims to be fast, lightweight, and secure. 
 
+## Follow Up
 
+After the discussion someone will have to draw sequence diagram with all stakeholders human/machine, actions, where data are stored, which data are shared and the team will agree later on it before starting the implementation.
+
+This will help to: not forget something, to imagine what need to be taken into account when we generate access for human, adding NuvlaBox to an organization, and the impact on the configuration on every nodes.
 
