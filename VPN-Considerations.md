@@ -3,21 +3,22 @@
 
 ### Primary Purpose
 
-The primary purpose for integrated VPN support into the Nuvla ecosystem is to **simplify the network configuration** to facilitate access to services running on the edge. Without a VPN, access to edge services is challenging because in many deployment scenarios the edge device "owner" cannot modify the local network configuration. 
+The primary purpose for integrated VPN support into the Nuvla ecosystem is to **simplify the network configuration** to facilitate access to services running on the edge.
+
+Without a VPN, access to edge services is challenging because in most deployment scenarios the edge device "owner" cannot make any (significant) changes to the local network configuration. 
 
 Almost all networks now allow outbound (with return) connections on a limited number of well known ports. These can be reused for the VPN to allow the edge device to be seen with no or minimal changes to the local network. 
 
 A simplified network configuration requires:
 
  - A single port to be open (with return) on the edge network.
- - The 
+ - The ability to add clients (human, machines, and services) dynamically to the VPN configuration.
+
+There must also be mechanisms for automated management of credentials and address allocation.
  
-
- - What are the primary purposes of the VPN?
-
 ### Secondary Purpose
 
- - What are the secondary purposes of the VPN?
+Although all native communication between services is encrypted and secured via SSL (usually over HTTPS), the VPN could also provide an additional layer of security in the ecosystem.
 
 ## Entities
 
@@ -63,7 +64,58 @@ A simplified network configuration requires:
 
 ### WireGuard
 
-[WireGuard](https://www.wireguard.com/) is a new VPN implementation that aims to be fast, lightweight, and secure. 
+[WireGuard](https://www.wireguard.com/) claims to be an "extremely
+simple yet fast modern VPN". It emphasizes simple configuration and a
+small footprint.
+
+The biggest difference from OpenVPN and IPSec is the use of SSH-like
+key pairs to identify clients and servers within the VPN. With
+Wireguard each peer (clients and servers differ only in configuration)
+generates its own private key and then shares a derived public key
+with other peers. This scheme greatly simplifies the key distribution
+problem, as only public keys need to be shared over the network.
+
+The configuration of a peer consists essentially of a list of other
+accepted peers (identified with their public keys) and the IP
+addresses associated with those peers. The configuration acts
+simultaneously as both an access control list and a routing table.
+
+As a test, I (Cal) set up a Wireguard peer in an Exoscale VM that acted as a
+server. I then setup other peers as clients:
+
+ - Another Exoscale VM
+ 
+ - Raspberry Pi connected through my laptop
+ 
+ - iPhone
+ 
+ - Android telephone
+
+I ran an nxinx server on the Raspberry Pi. The server was visible from
+all the other devices connected to the VPN.
+
+## Positive Aspects
+
+ - Configuration was indeed simple and straightforward
+ 
+ - Key generation and management was easy
+ 
+ - Networking worked with standard OS commands
+ 
+ - No need for dynamic manipulation of firewall rules or external
+   routing tables
+
+ - Official distributions exist for all interesting (for us)
+   platforms, including arm64 (probably also arm, but not checked)
+
+## Negative Aspects
+
+ - Code is marked a "pre-production" because it is lacking an complete
+   security audit
+
+ - The Wireguard kernel module must be loaded in the host machine's
+   kernel; this module is tied to the exact version of the kernel
+   being used.
 
 ## Follow Up
 
