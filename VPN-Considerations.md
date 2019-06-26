@@ -1,23 +1,47 @@
 
- - Who manages the VPN configuration? Who's responsible for it? 
- - Where is the "truth" of the VPN configuration stored?
- - Who manages the VPN credentials? Who's responsible for them?
- - Where are private/sensitive credentials generated?
- - Where are private/sensitive credentials stored? How (clear, encrypted, etc.)?
+## Motivation
+
  - What are the primary purposes of the VPN?
- - What are the secondary purposed of the VPN?
- - What technologies are available?
-    - IPSec
-    - OpenVPN
-    - WireGuard
+ - What are the secondary purposes of the VPN?
+
+## Entities
+
  - What entities (human and machine) will have access to VPN(s)?
  - How are the VPNs segmented? Who grants access?
  - How are the entities grouped?
  - Will any entities have access to more than one VPN? 
+ - Interactions between the VPN and other services? 
+
+## Credential Management
+
+ - What types of credentials are used?
+ - Who manages the VPN credentials? Who's responsible for them?
+ - Where are private/sensitive credentials generated?
+ - Where are private/sensitive credentials stored? How (clear, encrypted, etc.)?
+ - How are private/sensitive credentials transmitted to clients? 
+
+## Address Management
+
  - How are addresses for VPNs handled?
  - Any need or benefit in using IPv6? IPv4?
- - Does the technology need to run on "bare" metal or can it be fully containerized? 
- - Resource requirements for the technology?  Can run on Raspberry Pi?
- - Interactions between the VPN and other services? 
  - What traffic passes through/around the VPN?
+
+## Configuration Management
+
+ - Who manages the VPN configuration? Who's responsible for it? 
+ - Where is the "truth" of the VPN configuration stored?
+
+## Implementations/Technologies
+
+ - Resource requirements for the technology?  Can run on Raspberry Pi?
  - What are the requirements for performance? 
+ - Does the technology need to run on "bare" metal or can it be fully containerized?
+ - Does the technology support both IPv4 and IPv6?
+
+### IPSec (Swan)
+
+### OpenVPN
+
+### WireGuard
+
+
