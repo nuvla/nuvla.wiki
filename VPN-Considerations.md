@@ -23,9 +23,19 @@ Although all native communication between services is encrypted and secured via 
 ## Entities
 
  - What entities (human and machine) will have access to VPN(s)?
+    - Nuvla service (official and on-premise)
+    - NuvlaBox machines running at the edge
+    - Proxy services for edge/cloud services
+    - Humans individually and within an organization
+
  - How are the VPNs segmented? Who grants access?
+
  - How are the entities grouped?
+
  - Will any entities have access to more than one VPN? 
+    - At least Nuvla must be present in all VPNs.
+    - Perhaps human clients may want to access multiple VPNs.
+
  - Interactions between the VPN and other services? 
 
 ## Credential Management
