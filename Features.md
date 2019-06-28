@@ -12,3 +12,4 @@ Features to be implemented:
  - quotas
  - secrets, configs for applications
  - service (Swarm, K8S, VPN, etc.) management
+ - GPU support
