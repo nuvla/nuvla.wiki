@@ -5,28 +5,35 @@
 
 The primary purpose for integrated VPN support into the Nuvla ecosystem is to **simplify the network configuration** to facilitate access to services running on the edge.
 
-Without a VPN, access to edge services is challenging because in most deployment scenarios the edge device "owner" cannot make any (significant) changes to the local network configuration. 
+Without a VPN, access to edge services is challenging because in most deployment scenarios the edge device "owner" cannot make any (significant) changes to the local network configuration. Moreover, the edge network is usually severely restricted in the number of open, outbound ports; direct inbound connections are usually forbidden.
 
-Almost all networks now allow outbound (with return) connections on a limited number of well known ports. These can be reused for the VPN to allow the edge device to be seen with no or minimal changes to the local network. 
+Fortunately, almost all networks provide outbound (with return) connections on a few well known ports. These can be reused for the VPN to allow the edge device to be seen with no or minimal changes to the local network. At a minimum, a single known port (with return) is required for a VPN to function.
 
-A simplified network configuration requires:
+Full integration of a VPN in the Nuvla ecosystem requires:
 
- - A single port to be open (with return) on the edge network.
- - The ability to add clients (human, machines, and services) dynamically to the VPN configuration.
+ - The ability to add clients (human, machines, and services) dynamically to the VPN configuration(s),
+ - Automated (or semi-automated) management of credentials, and
+ - Automated (or semi-automated) management of local IP addresses.
 
-There must also be mechanisms for automated management of credentials and address allocation.
+The secure storage of the credentials is an important concern in any design.
  
 ### Secondary Purpose
 
-Although all native communication between services is encrypted and secured via SSL (usually over HTTPS), the VPN could also provide an additional layer of security in the ecosystem.
+All native communication between services is encrypted and secured via SSL (usually over HTTPS). Consequently, the encryption that a VPN provides is not technically necessary. However, the VPN could provide an additional layer of security to further protect communications.
 
 ## Entities
 
- - What entities (human and machine) will have access to VPN(s)?
-    - Nuvla service (official and on-premise)
-    - NuvlaBox machines running at the edge
-    - Proxy services for edge/cloud services
-    - Humans individually and within an organization
+There are a number of entities within the Nuvla ecosystem that must have access to VPNs providing network access to edge devices:
+
+ - **Nuvla service**: The central Nuvla service, whether the SaaS run by SixSq or an on-premise installation, must participate in all VPNs providing access to the NuvlaBox machines it manages. The API interactions to deploy containers and to monitor them must pass through the VPNs. 
+
+ - **NuvlaBox machines**: The devices running at the edge must have access to a VPN to allow access to any user or system services running there. Notably access to the CoE API is required.
+
+ - **Proxies**: In some cases, organizations may not want to manage VPN certificates for accessing edge services. In this case, proxies for edge/cloud services can be deployed. These obviously require access to the VPN for a given edge device.
+
+ - **People**: Humans either initiate actions on the edge or consume services there. As a result, they (or more precisely their devices) must be connected to the edge VPN(s).
+
+
 
  - How are the VPNs segmented? Who grants access?
 
