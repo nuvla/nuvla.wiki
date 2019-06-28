@@ -31,21 +31,15 @@ There are a number of entities within the Nuvla ecosystem that must have access 
 
  - **Proxies**: In some cases, organizations may not want to manage VPN certificates for accessing edge services. In this case, proxies for edge/cloud services can be deployed. These obviously require access to the VPN for a given edge device.
 
- - **People**: Humans either initiate actions on the edge or consume services there. As a result, they (or more precisely their devices) must be connected to the edge VPN(s).
+ - **People**: Humans either initiate actions on the edge or consume services there. As a result, they (or more precisely their devices: laptops, tablets, phones) must be connected to the edge VPN(s).
 
+Primarily, an organization will deploy a fleet of edge devices to be controlled through a single (SaaS or on-premise) Nuvla instance. The fleet, Nuvla instance, and people accessing the edge devices naturally form a group that maps to a single, logical VPN, with its own set of managed IP addresses.
 
+At any given time, an edge device or a person is attached to a single VPN. A Nuvla instance will manage fleets for multiple organizations and consequently, the instance must simultaneously be a member of multiple VPNs. 
 
- - How are the VPNs segmented? Who grants access?
+## VPN Evaluation Questions
 
- - How are the entities grouped?
-
- - Will any entities have access to more than one VPN? 
-    - At least Nuvla must be present in all VPNs.
-    - Perhaps human clients may want to access multiple VPNs.
-
- - Interactions between the VPN and other services? 
-
-## Credential Management
+### Credential Management
 
  - What types of credentials are used?
  - Who manages the VPN credentials? Who's responsible for them?
@@ -53,23 +47,25 @@ There are a number of entities within the Nuvla ecosystem that must have access 
  - Where are private/sensitive credentials stored? How (clear, encrypted, etc.)?
  - How are private/sensitive credentials transmitted to clients? 
 
-## Address Management
+### Address Management
 
  - How are addresses for VPNs handled?
  - Any need or benefit in using IPv6? IPv4?
  - What traffic passes through/around the VPN?
 
-## Configuration Management
+### Configuration Management
 
  - Who manages the VPN configuration? Who's responsible for it? 
  - Where is the "truth" of the VPN configuration stored?
 
-## Implementations/Technologies
+### Implementations/Technologies
 
  - Resource requirements for the technology?  Can run on Raspberry Pi?
  - What are the requirements for performance? 
  - Does the technology need to run on "bare" metal or can it be fully containerized?
  - Does the technology support both IPv4 and IPv6?
+
+## Evaluations
 
 ### IPsec (Swan)
 
@@ -108,10 +104,10 @@ server. I then setup other peers as clients:
  
  - Android telephone
 
-I ran an nxinx server on the Raspberry Pi. The server was visible from
+I ran an nginx server on the Raspberry Pi. The server was visible from
 all the other devices connected to the VPN.
 
-## Positive Aspects
+#### Positive Aspects
 
  - Configuration was indeed simple and straightforward
  
@@ -125,7 +121,7 @@ all the other devices connected to the VPN.
  - Official distributions exist for all interesting (for us)
    platforms, including arm64 (probably also arm, but not checked)
 
-## Negative Aspects
+#### Negative Aspects
 
  - Code is marked a "pre-production" because it is lacking an complete
    security audit
