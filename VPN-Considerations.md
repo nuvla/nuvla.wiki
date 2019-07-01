@@ -76,7 +76,7 @@ The Nuvla service must participate in all defined VPNs. It must be configured su
 ## Evaluations
 
  - [IPsec](https://en.wikipedia.org/wiki/IPsec) provides a suite of protocols for securing communications at the IP Packet layer. There are many VPN implementations based on the IPsec protocols. One such implementation is [strongSwan](https://www.strongswan.org/).
- - [OpenVPN](https://openvpn.net/) is probably the most well known Open Source VPN implementation.
+ - [[OpenVPN|VPN OpenVPN]]
  - [[WireGuard|VPN WireGuard]]
 
 
