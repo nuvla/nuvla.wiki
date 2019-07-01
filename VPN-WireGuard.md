@@ -5,7 +5,7 @@ The biggest difference from OpenVPN and IPSec is the use of SSH-like key pairs t
 
 The configuration of a peer consists essentially of a list of other accepted peers (identified with their public keys) and the IP addresses associated with those peers. The configuration acts simultaneously as both an access control list and a routing table.
 
-## Implementation Sketch
+# Implementation Sketch
 
 Nuvla resources:
 
@@ -17,9 +17,9 @@ Nuvla resources:
 
 Retrieving the `vpn` resource (and resolving the references within) will provide all the information necessary to configure the peers within the VPN. The VPN server itself will use all entries, while the other entities will simply use the entry associated with its own identity. Note that Nuvla itself will have a public/private key pair associated with it. The private key could be distributed as a Docker secret.
 
-## VPN Evaluation Questions
+# VPN Evaluation Questions
 
-### Credential Management
+## Credential Management
 
  - What types of credentials are used?
     - The credentials resemble SSH credentials.
@@ -36,7 +36,7 @@ Retrieving the `vpn` resource (and resolving the references within) will provide
     - The most secure option is to have clients generate their own private keys.
     - For convenience, a server could generate the private keys, but not store them.  
 
-### Address Management
+## Address Management
 
  - How are addresses for VPNs handled?
     - Each peer in the VPN is assigned one or more addresses. The addresses or address ranges for a peer must be unique. 
@@ -57,7 +57,7 @@ Retrieving the `vpn` resource (and resolving the references within) will provide
     - The "truth" is the data in Nuvla.
     - This data is backed up along with all the other service state.
 
-### Implementations/Technologies
+## Implementations/Technologies
 
  - Resource requirements for the technology?  Can run on Raspberry Pi?
     - WireGuard is designed to be very lightweight (~5k lines of code in total).
@@ -66,26 +66,24 @@ Retrieving the `vpn` resource (and resolving the references within) will provide
     - Not specified in the documentation, but seeing it runs well on a RPi, the requirements are minimal.
     - The protocol itself is intended to be very lightweight, sending packets only when necessary.
  - Does the technology need to run on "bare" metal or can it be fully containerized?
+    - WireGuard requires its kernel module to be installed in the OS.
+    - It can run within a container so long as the host OS has this kernel module. 
     
- - Does the technology support both IPv4 and IPv6?
+# Testing
 
-## Testing
-
-As a test, I (Cal) set up a Wireguard peer in an Exoscale VM that acted as a
-server. I then setup other peers as clients:
+As a test, Cal set up a Wireguard peer in an Exoscale VM that acted as a server. Other peers were configured as clients:
 
  - Another Exoscale VM
  
- - Raspberry Pi connected through my laptop
+ - Raspberry Pi connected through a laptop
  
  - iPhone
  
  - Android telephone
 
-I ran an nginx server on the Raspberry Pi. The server was visible from
-all the other devices connected to the VPN.
+An nginx server on the Raspberry Pi was visible from all the other devices connected to the VPN.
 
-## Positive Aspects
+# Positive Aspects
 
  - Configuration was indeed simple and straightforward
  
@@ -99,11 +97,13 @@ all the other devices connected to the VPN.
  - Official distributions exist for all interesting (for us)
    platforms, including arm64 (probably also arm, but not checked)
 
-## Negative Aspects
+# Negative Aspects
 
  - Code is marked a "pre-production" because it is lacking an complete
-   security audit
+   security audit.
 
  - The Wireguard kernel module must be loaded in the host machine's
-   kernel; this module is tied to the exact version of the kernel
-   being used.
+   kernel.
+
+ - This kernel module is tied to the exact version of the kernel
+   being used, although it is easy to install.
