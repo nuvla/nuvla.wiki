@@ -73,6 +73,10 @@ The Nuvla service must participate in all defined VPNs. It must be configured su
  - What are the requirements for performance? 
  - Does the technology need to run on "bare" metal or can it be fully containerized?
 
+## Business considerations
+
+One important and non-technical consideration is the maturity of the VPN solution. Even thought we might not be primarily using the VPN system for its security features, in terms of communication and marketing, explaining that it doesn’t matter if our VPN solution is not mature is a very subtle and complex point to put across. Therefore, maturity of the solution must weigh in.
+
 ## Evaluations
 
  - [[IPsec/StrongSwan|VPN StrongSwan]]
@@ -84,4 +88,3 @@ The Nuvla service must participate in all defined VPNs. It must be configured su
 After the discussion someone will have to draw sequence diagram with all stakeholders human/machine, actions, where data are stored, which data are shared and the team will agree later on it before starting the implementation.
 
 This will help to not forget something, to imagine what need to be taken into account when we generate access for human, adding NuvlaBox to an organization, and the impact on the configuration on every nodes.
-
