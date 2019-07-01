@@ -37,6 +37,14 @@ Primarily, an organization will deploy a fleet of edge devices to be controlled 
 
 At any given time, an edge device or a person is attached to a single VPN. A Nuvla instance will manage fleets for multiple organizations and consequently, the instance must simultaneously be a member of multiple VPNs. 
 
+## Routing
+
+For smaller NuvlaBox machines, the default routing will be to send all non-local trafic through the VPN.
+
+Larger NuvlaBox machines, proxies, and people's devices will need to be able to separate VPN traffic from traffic targeting (public) services outside of the VPN. This configuration avoids having unnecessary traffic pass through the VPN. To achieve this however, the firewall surrounding these entities must allow direct outbound/return access to Internet services.
+
+The Nuvla service must participate in all defined VPNs. It must be configured such that specific network address ranges are routed to the corresponding VPN service/peer/client. All other traffic will be routed normally through the standard network connection.
+
 ## VPN Evaluation Questions
 
 ### Credential Management
@@ -77,21 +85,27 @@ At any given time, an edge device or a person is attached to a single VPN. A Nuv
 
 ### WireGuard
 
-[WireGuard](https://www.wireguard.com/) claims to be an "extremely
-simple yet fast modern VPN". It emphasizes simple configuration and a
-small footprint.
+[WireGuard](https://www.wireguard.com/) claims to be an "extremely simple yet fast modern VPN". It emphasizes simple configuration and a small footprint.
 
-The biggest difference from OpenVPN and IPSec is the use of SSH-like
-key pairs to identify clients and servers within the VPN. With
-Wireguard each peer (clients and servers differ only in configuration)
-generates its own private key and then shares a derived public key
-with other peers. This scheme greatly simplifies the key distribution
-problem, as only public keys need to be shared over the network.
+The biggest difference from OpenVPN and IPSec is the use of SSH-like key pairs to identify clients and servers within the VPN. With Wireguard each peer (clients and servers differ only in configuration) generates its own private key and then shares a derived public key with other peers. This scheme greatly simplifies the key distribution problem, as only public keys need to be shared over the network.
 
-The configuration of a peer consists essentially of a list of other
-accepted peers (identified with their public keys) and the IP
-addresses associated with those peers. The configuration acts
-simultaneously as both an access control list and a routing table.
+The configuration of a peer consists essentially of a list of other accepted peers (identified with their public keys) and the IP addresses associated with those peers. The configuration acts simultaneously as both an access control list and a routing table.
+
+#### Implementation Sketch
+
+Nuvla resources:
+
+ - vpn-public-key: A WireGuard public key created either by template with just the public key or by one which will generate a private/public key pair. This is very similar to the SSH public key credential from SlipStream. If the private key is generated, it will be returned to the client in the response. The private key will never be stored on the server. An associated user-identifier resource should also be created that maps the vpn-public-key to a user. 
+
+ - vpn: This is a grouping resource that acts like the infrastructure-service-group resource, dynamically collecting all vpn-entry resources referencing the vpn resource. This will need a few additional attributes, such as the range of addresses assigned to the VPN. 
+
+ - vpn-entry: This is a single entry in the vpn that contains a reference to the vpn-public-key and the associated IP address(es). The `parent` attribute defines the associated vpn.
+
+Retrieving the vpn resource (and resolving the references within) will provide all the information necessary to configure the peers within the VPN. The VPN server itself will use all entries, while the other entities will simply use the entry associated with its own identity. Note that Nuvla itself will have a public/private key pair associated with it. The private key could be distributed as a Docker secret.
+
+### Evaluation Questions
+
+### Testing
 
 As a test, I (Cal) set up a Wireguard peer in an Exoscale VM that acted as a
 server. I then setup other peers as clients:
