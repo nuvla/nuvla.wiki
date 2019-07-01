@@ -75,7 +75,7 @@ The Nuvla service must participate in all defined VPNs. It must be configured su
 
 ## Evaluations
 
- - [[IPsec/StrongSwan|VPN StongSwan]]
+ - [[IPsec/StrongSwan|VPN StrongSwan]]
  - [[OpenVPN|VPN OpenVPN]]
  - [[WireGuard|VPN WireGuard]]
 
