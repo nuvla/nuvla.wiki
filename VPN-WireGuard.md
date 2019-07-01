@@ -22,27 +22,51 @@ Retrieving the `vpn` resource (and resolving the references within) will provide
 ### Credential Management
 
  - What types of credentials are used?
+    - The credentials resemble SSH credentials.
+    - A private key is generated via the Curve25519 algorithm.
+    - The public key is derived from the private key and can be shared freely with others.
  - Who manages the VPN credentials? Who's responsible for them?
+    - The client is responsible for safeguarding the private key.
+    - Any actor in the ecosystem can see and manage the public keys. 
  - Where are private/sensitive credentials generated?
+    - Generally by the client, although it could be done by a server (e.g. Nuvla) as well.
  - Where are private/sensitive credentials stored? How (clear, encrypted, etc.)?
- - How are private/sensitive credentials transmitted to clients? 
+    - Stored by the client within the WireGuard configuration file.
+ - How are private/sensitive credentials transmitted to clients?
+    - The most secure option is to have clients generate their own private keys.
+    - For convenience, a server could generate the private keys, but not store them.  
 
 ### Address Management
 
  - How are addresses for VPNs handled?
+    - Each peer in the VPN is assigned one or more addresses. The addresses or address ranges for a peer must be unique. 
  - Any need or benefit in using IPv6? IPv4?
+    - WireGuard can use both IPv4 and IPv6 addresses.
+    - It can encapsulate IPv4 inside IPv6 and vice versa, so the client can use either without having to have, for example, an IPv6 connection.
+    - Using IPv6 local addresses makes it easy to avoid address conflicts and provide a large number of groups/addresses.
  - What traffic passes through/around the VPN?
+    - WireGuard routes requests via the assigned addresses. 
+    - Addresses not configured for WireGuard will not be routed through the WireGuard network interface.
 
 ### Configuration Management
 
  - Who manages the VPN configuration? Who's responsible for it? 
+    - In the implementation sketch, all configuration data is held by Nuvla.
+    - Each peer in the VPN would need to recover that data to configure itself.
  - Where is the "truth" of the VPN configuration stored?
+    - The "truth" is the data in Nuvla.
+    - This data is backed up along with all the other service state.
 
 ### Implementations/Technologies
 
  - Resource requirements for the technology?  Can run on Raspberry Pi?
- - What are the requirements for performance? 
+    - WireGuard is designed to be very lightweight (~5k lines of code in total).
+    - Binaries exist for all interesting platforms and it runs easily on a RPi 3B.
+ - What are the requirements for performance?
+    - Not specified in the documentation, but seeing it runs well on a RPi, the requirements are minimal.
+    - The protocol itself is intended to be very lightweight, sending packets only when necessary.
  - Does the technology need to run on "bare" metal or can it be fully containerized?
+    
  - Does the technology support both IPv4 and IPv6?
 
 ## Testing
