@@ -95,17 +95,17 @@ The configuration of a peer consists essentially of a list of other accepted pee
 
 Nuvla resources:
 
- - vpn-public-key: A WireGuard public key created either by template with just the public key or by one which will generate a private/public key pair. This is very similar to the SSH public key credential from SlipStream. If the private key is generated, it will be returned to the client in the response. The private key will never be stored on the server. An associated user-identifier resource should also be created that maps the vpn-public-key to a user. 
+ - `vpn-public-key`: A WireGuard public key created either by template with just the public key or by one which will generate a private/public key pair. This is very similar to the SSH public key credential from SlipStream. If the private key is generated, it will be returned to the client in the response. The private key will never be stored on the server. An associated `user-identifier` resource should also be created that maps the `vpn-public-key` to a user. 
 
- - vpn: This is a grouping resource that acts like the infrastructure-service-group resource, dynamically collecting all vpn-entry resources referencing the vpn resource. This will need a few additional attributes, such as the range of addresses assigned to the VPN. 
+ - `vpn`: This is a grouping resource that acts like the infrastructure-service-group resource, dynamically collecting all `vpn-entry` resources referencing the `vpn` resource. This will need a few additional attributes, such as the range of addresses assigned to the VPN. 
 
- - vpn-entry: This is a single entry in the vpn that contains a reference to the vpn-public-key and the associated IP address(es). The `parent` attribute defines the associated vpn.
+ - `vpn-entry`: This is a single entry in the `vpn` that contains a reference to the `vpn-public-key` and the associated IP address(es). The `parent` attribute defines the associated `vpn`.
 
-Retrieving the vpn resource (and resolving the references within) will provide all the information necessary to configure the peers within the VPN. The VPN server itself will use all entries, while the other entities will simply use the entry associated with its own identity. Note that Nuvla itself will have a public/private key pair associated with it. The private key could be distributed as a Docker secret.
+Retrieving the `vpn` resource (and resolving the references within) will provide all the information necessary to configure the peers within the VPN. The VPN server itself will use all entries, while the other entities will simply use the entry associated with its own identity. Note that Nuvla itself will have a public/private key pair associated with it. The private key could be distributed as a Docker secret.
 
-### Evaluation Questions
+#### Evaluation Questions
 
-### Testing
+#### Testing
 
 As a test, I (Cal) set up a Wireguard peer in an Exoscale VM that acted as a
 server. I then setup other peers as clients:
