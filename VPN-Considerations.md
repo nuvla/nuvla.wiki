@@ -58,6 +58,7 @@ The Nuvla service must participate in all defined VPNs. It must be configured su
 ### Address Management
 
  - How are addresses for VPNs handled?
+ - Does the technology support both IPv4 and IPv6?
  - Any need or benefit in using IPv6? IPv4?
  - What traffic passes through/around the VPN?
 
@@ -71,7 +72,6 @@ The Nuvla service must participate in all defined VPNs. It must be configured su
  - Resource requirements for the technology?  Can run on Raspberry Pi?
  - What are the requirements for performance? 
  - Does the technology need to run on "bare" metal or can it be fully containerized?
- - Does the technology support both IPv4 and IPv6?
 
 ## Evaluations
 
@@ -83,5 +83,5 @@ The Nuvla service must participate in all defined VPNs. It must be configured su
 
 After the discussion someone will have to draw sequence diagram with all stakeholders human/machine, actions, where data are stored, which data are shared and the team will agree later on it before starting the implementation.
 
-This will help to: not forget something, to imagine what need to be taken into account when we generate access for human, adding NuvlaBox to an organization, and the impact on the configuration on every nodes.
+This will help to not forget something, to imagine what need to be taken into account when we generate access for human, adding NuvlaBox to an organization, and the impact on the configuration on every nodes.
 
