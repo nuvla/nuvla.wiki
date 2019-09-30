@@ -1,6 +1,6 @@
 # User and Groups
 
-## Questions to drive the implementation
+## Questions to drive the discussion and the implementation
 
 Respond by [Y]es or [N]o
 
