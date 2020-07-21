@@ -60,6 +60,6 @@ persistence on Nuvla.io. Nuvla.io acts as a single point of publication,
 conversion and distribution. Hence, an in-memory DB can be used for short-term
 storage of the metrics. Evaluate choices: Memcached, Redis.
 
-Implementation wise, alternative to `dpl/<uuid>/metrics` can be `/metrics/<dpl
-uuid>` resource. This is easy to obtain on running application
+Implementation wise, alternative to `dpl/<uuid>/metrics` it can be `/metrics/<dpl
+uuid>` resource. This is easy to obtain on running application via
 `NUVLA_DEPLOYMENT_UUID` and filter for on `Nuvla integration` component.
