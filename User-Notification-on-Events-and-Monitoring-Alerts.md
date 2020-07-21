@@ -20,21 +20,21 @@ Riemann).
 
 Alerts arising from the monitoring metrics of user applications are handled
 separately. First, metrics are delivered and stored as time-series in a
-separately deployed Prometheus instance with Nuvla integration component. The
-collection of metrics is not defined with the above diagram. The delivery goes to
-the `/dpl/<uuid>/metrics` resource per deployed application. 
+separately deployed Prometheus instance augmented with `Nuvla integration` component. The
+collection of application metrics is not defined in the above diagram. The delivery goes to
+the `/dpl/<uuid>/metrics` resource per deployed application.
 
 Two options of deployment of **Prometheus for Nuvla** are provided. 
 
-1.  User requests a managed deployment: Nuvla provisions **Prometheus for
+1.  User requests a managed deployment where Nuvla provisions **Prometheus for
     Nuvla** on a separate User Monitoring Cluster (managed by SixSq). This is a
-    payed feature.
+    paid feature.
 2.  User can deploy **Prometheus for Nuvla** from Nuvla.io AppStore on the COE
     of their choice.
 
-In both cases, application is configured to communicate with Nuvla.io via
+In both cases, the application is configured to communicate with Nuvla.io via
 `Nuvla integration` component. This component can also be used to
-subscribe/discover and push to the Prometheus updates to user level
+subscribe/discover and push to the Prometheus updates to user-level
 configuration changes (e.g. configuration of alerting channels etc.).
 
 With `Nuvla integration` for Prometheus publicly available, it will also be
@@ -57,7 +57,7 @@ integration` component.
 
 Application monitoring metrics are volatile. There is no need for their
 persistence on Nuvla.io. Nuvla.io acts as a single point of publication,
-conversion and distribution. Hence, an in-memory DB can be used for short-term
+conversion, and distribution. Hence, an in-memory DB can be used for short-term
 storage of the metrics. Evaluate choices: Memcached, Redis.
 
 Implementation wise, alternative to `dpl/<uuid>/metrics` it can be `/metrics/<dpl
