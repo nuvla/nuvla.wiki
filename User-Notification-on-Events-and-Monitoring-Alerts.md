@@ -99,7 +99,7 @@ All topics for TSS will be TLS and authn/authz protected.
 
 All topics must enforce TTL on the messages. The TTL must be short enough to
 not let the memory to fill up, and long enough to survive short outages of
-ESP&A and TSSes. Probably in 10s of minutes. This will further analysis and
+ESP&A and TSSes. Probably in 10s of minutes. This will require further analysis and
 capacity planning.
 
 
