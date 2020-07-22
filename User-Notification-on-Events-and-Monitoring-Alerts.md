@@ -57,7 +57,7 @@ the notification channels (email, Slack, SMS etc.).
 One of the options would be to have a single page for the subscriptions
 management. Below is an example mock page.
 
-![notification-subscription-management](notification-subscription-management.png)
+![notification-subscription-management](media/notification-subscription-management.png)
 
 The approach with selecting Nuvla resource instances (NB, IS,
 deployment) would work sufficiently well with a small number of resources of
@@ -81,7 +81,8 @@ deployment, User must be allowed to
 2. define metrics thresholds per service/pod
 3. provide notification methods for alerting
 
-2. and 3. can happen at or after starting of the deployment. Depending on the
+
+Where 2. and 3. can happen at or after starting of the deployment. Depending on the
 implementation of application metrics publishers, 1. must be happening at
 the deployment startup time or can be done after.
 
