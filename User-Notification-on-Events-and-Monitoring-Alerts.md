@@ -83,7 +83,7 @@ deployment, User must be allowed to
 
 
 Where 2. and 3. can happen at or after starting of the deployment. Depending on the
-implementation of application metrics publishers, 1. must be happening at
+implementation of application metrics publishers, 1. must either be happening at
 the deployment startup time or can be done after.
 
 For 2., there must be a standard set of easily collectable metrics like CPU,
