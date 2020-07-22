@@ -92,15 +92,16 @@ RAM, Disk. For 3., User can be allowed to pick up the methods pre-defined in
 
 ## Message Broker
 
-A set of hierarchical topics will be defined per ESP&A and TSS. This will be
-designed later. 
+A set of hierarchical topics will be defined per User for ESP&A and TSS. This will be
+designed later. Examples: `username.events.nuvlabox.*`, `username.monitoring.deployment.*`.
 
-All topics for TSS will be TLS and authn protected.
+All topics for TSS will be TLS and authn/authz protected.
 
 All topics must enforce TTL on the messages. The TTL must be short enough to
 not let the memory to fill up, and long enough to survive short outages of
 ESP&A and TSSes. Probably in 10s of minutes. This will further analysis and
 capacity planning.
+
 
 
 ## Event Stream Processor and Alerting
