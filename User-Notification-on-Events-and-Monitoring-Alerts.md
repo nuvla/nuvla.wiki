@@ -26,12 +26,21 @@ by ESP&A as well. The metrics will also reach ESP&A via Message Broker.
 The configurations for the alerts and notification channels will be handled via
 Nuvla.io subscription and notification configuration resources.
 
-To give user access to the time series of the metrics (and events), Nuvla
-deploys per user a Time Series Server/Store with Web UI. This needs to happen
-when User opts in for receiving metrics and alerts from running applications
-and NuvlaBoxes. This is a paid feature of Nuvla. The metrics will be reaching
-the TSS via authenticated subscription to the Message Broker. The per User
-TSSes will be deployed in a separate cluster.
+There are two ways to give User access to the time series of the metrics and
+events:
+
+**First**, Nuvla deploys per User a Time Series Server/Store with Web UI. This
+needs to happen when User opts in for receiving metrics and alerts from running
+applications and NuvlaBoxes. This is a paid feature of Nuvla. The metrics will
+be reaching the TSS via authenticated subscription to the Message Broker. The
+per User TSSes will be deployed in a separate cluster.
+
+**Second**, Nuvla exposes Message Broker for external secure access. Users will
+be able to generate access credentials to the Message Broker from Nuvla.io, and
+then access the authorized topics to consume metrics and events.
+
+In the second case, User may not require subscrtion for notifications, but
+rather a subscription to the data stream from the Message Broker. 
 
 ## Monitoring metrics
 
