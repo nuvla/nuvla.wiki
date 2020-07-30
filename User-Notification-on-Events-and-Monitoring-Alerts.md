@@ -116,9 +116,8 @@ capacity planning.
 ## Event Stream Processor and Alerting
 
 The ESP&A must be externally configurable at runtime, i.e. accept new and
-delete old stream watches and alerts. The appealing solution is Kapacitor
-(https://www.influxdata.com/time-series-platform/kapacitor/) from influxdata.
-It has its own stream processing DSL that can be pushed to the server. Its
-companion, Telegraf, can consume events/metrics from different sources
-(https://github.com/influxdata/telegraf#input-plugins) and deliver them to
-Kapacitor.
+delete old stream watches and alerts. Influxdata lately merged Kapacitor 
+with InfluxDB (and UI) into a single distribution (single binary). This 
+is now called InfluxDB v2 https://www.influxdata.com/products/influxdb-overview/influxdb-2-0/
+A new query and scripting language Flux https://www.influxdata.com/products/flux/ substitutes TICKscripts.
+There is also K8s operator to manage InfluxDBv2 https://github.com/influxdata/influxdb-operator.
