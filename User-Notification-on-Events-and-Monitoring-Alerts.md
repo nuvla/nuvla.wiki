@@ -111,6 +111,10 @@ not let the memory to fill up, and long enough to survive short outages of
 ESP&A and TSSes. Probably in 10s of minutes. This will require further analysis and
 capacity planning.
 
+Options:
+
+* **Kafka** https://kafka.apache.org/ K8s Operator: https://github.com/strimzi/strimzi-kafka-operator
+* **RabbitMQ** https://www.rabbitmq.com/ K8s Operator: https://github.com/indeedeng/rabbitmq-operator
 
 
 ## Event Stream Processor and Alerting
@@ -121,3 +125,8 @@ with InfluxDB (and UI) into a single distribution (single binary). This
 is now called InfluxDB v2 https://www.influxdata.com/products/influxdb-overview/influxdb-2-0/
 A new query and scripting language Flux https://www.influxdata.com/products/flux/ substitutes TICKscripts.
 There is also K8s operator to manage InfluxDBv2 https://github.com/influxdata/influxdb-operator.
+
+Because events are generated from Nuvla resources, Nuvla natively acts as the events 
+archive. At the same time, ESP&A, when implemented on top of a TSS, can act as 
+notifications archive. Also, nothing prevents to store events in TSS part of 
+ESP&A as well.
