@@ -1,3 +1,3 @@
 ## State Machine of Infrastructure Service COE
 
-TODO
+![infra-coe-state-machine](media/infra-coe-state-machine.png)
