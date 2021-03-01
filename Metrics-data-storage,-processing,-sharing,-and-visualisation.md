@@ -9,7 +9,7 @@ The architecture below
   visualisation.
 * suggests isolating Nuvla primary DB (DB business) from the stream of the
   incoming metrics and telemetry. In this case, the raw data goes directly to
-  the Event/Message Broker.
+  the Event/Message Broker. Selected data can still be pushed to the DB from the broker.
 * suggests a separate DB instance for analytics (DB analytics).
 
 It attempts to provide separation of concerns to have two independent data
