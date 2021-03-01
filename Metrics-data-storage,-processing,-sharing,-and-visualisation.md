@@ -8,13 +8,13 @@ The architecture below
 * suggests a separate DB instance for analytics (DB analytics).
 
 It attempts to provide separation of concerns to have two independent data flows to separately support 
-* Alice+Bob running large-scale prod Edge infrastructures and mainly stressing streaming part of the system
-* Clara working on her apps via Nuvla.io UI and mostly hitting the main DB business
+* Alice+Bob running large-scale prod Edge infrastructures and mainly stressing streaming part of the system,
+* Clara working on her apps via Nuvla.io UI and mostly hitting the business logic of the platform ending in DB business.
 
 In red are the new components:
 
-* time-series server - InfluxDB
-* `/data/xxx` API for accessing metrics for visualisation
-* `/xxx-{status, metrics}` now exists for NB as `/nuvlabox-status`. Resource(s) for proxying raw data metrics to Nuvla internals. Adds authn/z.
-* `kafka-rest-proxy` [restful interface for Kafka cluster](https://docs.confluent.io/platform/current/kafka-rest/index.html). NB! This is a paid product from Confluent.
+* Time-Series Server - InfluxDB.
+* `/data/xxx` API for accessing metrics for visualisation.
+* `kafka-rest-proxy` [Restful interface for Kafka cluster](https://docs.confluent.io/platform/current/kafka-rest/index.html). NB! This is a paid product from Confluent.
+* `/xxx-{status, metrics}`. Alternative to `kafka-rest-proxy`. Resource(s) for proxying raw data metrics to Nuvla internals (with authn/z). Now an instance exists for NB as `/nuvlabox-status` persisting to ES DB.
 
