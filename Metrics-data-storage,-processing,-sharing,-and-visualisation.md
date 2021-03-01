@@ -17,4 +17,3 @@ In red are the new components:
 * `/data/xxx` API for accessing metrics for visualisation.
 * `kafka-rest-proxy` [Restful interface for Kafka cluster](https://docs.confluent.io/platform/current/kafka-rest/index.html). NB! This is a paid product from Confluent.
 * `/xxx-{status, metrics}`. Alternative to `kafka-rest-proxy`. Resource(s) for proxying raw data metrics to Nuvla internals (with authn/z). Now an instance exists for NB as `/nuvlabox-status` persisting to ES DB.
-
