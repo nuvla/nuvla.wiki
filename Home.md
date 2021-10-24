@@ -4,6 +4,4 @@ The Wiki contains general developer information for Nuvla.
 
 [[GitHub Best Practices]]
 
-[[Developer's Documentation]]
-
 [[Documentation Organisation]]
